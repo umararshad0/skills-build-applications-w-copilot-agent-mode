@@ -47,3 +47,11 @@ Record the commands you run and what each failure means.
 - Frontend command: `npm test --prefix octofit-tracker/frontend` — verifies loading, empty, success, and error states for every capability.
 - Backend build command: `npm run build --prefix octofit-tracker/backend` — verifies Express/TypeScript type safety.
 - Frontend build command: `npm run build --prefix octofit-tracker/frontend` — verifies React/TypeScript/Vite production compilation.
+
+## Final integration smoke checks
+
+1. Start MongoDB on port 27017 and run the seed command twice to confirm repeatability:
+   `npm run seed --prefix octofit-tracker/backend`
+2. Start the API and frontend with their dev commands. Confirm the UI loads on port 5173 and displays activities, teams, leaderboard rankings, and workout suggestions.
+3. Verify `GET /health` and the four `/api/` endpoints return success. Verify an invalid activity POST returns HTTP 400.
+4. Run the data, API, and frontend contract tests, plus both production builds, as listed above.
